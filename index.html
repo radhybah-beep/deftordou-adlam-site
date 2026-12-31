@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>DEFTORDOU ADLaM — 𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃</title>
+	<meta name="description" content="DEFTORDOU ADLaM — Plateforme éditoriale multilingue dédiée au savoir, à l'écriture ADLaM et aux publications numériques (Français, English, ADLaM)." />
+	<meta name="theme-color" content="#102B50" />
+	<meta property="og:site_name" content="DEFTORDOU ADLaM" />
+	<meta property="og:title" content="DEFTORDOU ADLaM — 𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃" />
+	<meta property="og:description" content="Plateforme éditoriale multilingue dédiée au savoir, à l'écriture ADLaM et aux publications numériques." />
+	<meta property="og:image" content="./assets/img/icon-512.png" />
+	<link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+	<link rel="apple-touch-icon" href="./assets/img/icon-512.png" />
+	<link rel="stylesheet" href="./assets/css/main.css" />
+	<style>
+		.da-lang-btn {
+			background: transparent;
+			border: 0;
+			cursor: pointer;
+			font-weight: 700;
+		}
+		.da-public-note {
+			background: var(--da-navy-deep);
+			color: rgba(255, 255, 255, 0.9);
+			font-size: 12.5px;
+			text-align: center;
+			padding: 7px 14px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+		}
+	</style>
+</head>
+<body class="da-lang-fr da-ltr">
+	<a class="da-skip-link" href="#main-content" id="skip-link">Articles</a>
+
+	<div class="da-public-note" id="public-note">
+		Vitrine publique en ligne — version WordPress complète (articles, boutique Chariow, commentaires &amp; SMTP) prête à déployer.
+	</div>
+
+	<header class="da-header" id="site-header">
+		<div class="da-container da-header__inner">
+			<a class="da-brand" href="#home" data-route="home" aria-label="DEFTORDOU ADLaM">
+				<img src="./assets/img/logo-mark.svg" alt="DEFTORDOU ADLaM" class="da-logo-img" width="44" height="44" />
+				<span class="da-brand__text">
+					<strong class="da-brand__name">DEFTORDOU ADLaM</strong>
+					<span class="da-brand__adlam" lang="ff-Adlm" dir="rtl">𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃</span>
+				</span>
+			</a>
+
+			<nav class="da-nav" aria-label="Main navigation">
+				<ul class="da-nav-list" id="desktop-nav"></ul>
+			</nav>
+
+			<div class="da-header__actions">
+				<nav class="da-lang-switch da-lang-switch--header" id="header-lang" aria-label="Language"></nav>
+
+				<button type="button" class="da-icon-btn" id="da-search-toggle" aria-expanded="false" aria-controls="da-search-drawer" aria-label="Rechercher">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<circle cx="11" cy="11" r="7"></circle>
+						<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+					</svg>
+				</button>
+
+				<button type="button" class="da-icon-btn da-hamburger" id="da-menu-toggle" aria-expanded="false" aria-controls="da-mobile-drawer" aria-label="Menu">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+						<line x1="3" y1="6" x2="21" y2="6"></line>
+						<line x1="3" y1="12" x2="21" y2="12"></line>
+						<line x1="3" y1="18" x2="21" y2="18"></line>
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<div class="da-search-drawer" id="da-search-drawer" hidden>
+			<div class="da-container">
+				<form role="search" class="da-search-form" id="header-search-form">
+					<label class="da-sr-only" for="da-header-search" id="header-search-label">Rechercher</label>
+					<input type="search" id="da-header-search" placeholder="Rechercher un article…" />
+					<button type="submit" class="da-btn da-btn--primary" id="header-search-btn">Rechercher</button>
+				</form>
+			</div>
+		</div>
+	</header>
+
+	<div class="da-mobile-backdrop" id="da-mobile-backdrop" hidden></div>
+	<aside class="da-mobile-drawer" id="da-mobile-drawer" aria-hidden="true">
+		<div class="da-mobile-drawer__head">
+			<span class="da-brand__name">DEFTORDOU ADLaM</span>
+			<button type="button" class="da-icon-btn" id="da-menu-close" aria-label="Close">
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+					<line x1="18" y1="6" x2="6" y2="18"></line>
+					<line x1="6" y1="6" x2="18" y2="18"></line>
+				</svg>
+			</button>
+		</div>
+		<nav class="da-mobile-nav" aria-label="Mobile navigation">
+			<ul id="mobile-nav"></ul>
+		</nav>
+		<div class="da-mobile-drawer__footer">
+			<nav class="da-lang-switch da-lang-switch--mobile" id="mobile-lang" aria-label="Language"></nav>
+		</div>
+	</aside>
+
+	<main id="main-content" class="da-main"></main>
+
+	<footer class="da-footer">
+		<div class="da-container">
+			<div class="da-footer__grid">
+				<div class="da-footer__brand">
+					<a class="da-brand da-brand--inverted" href="#home" data-route="home">
+						<img src="./assets/img/logo-mark-white.svg" alt="DEFTORDOU ADLaM" class="da-logo-img" width="44" height="44" />
+						<span class="da-brand__text">
+							<strong class="da-brand__name">DEFTORDOU ADLaM</strong>
+							<span class="da-brand__adlam" lang="ff-Adlm" dir="rtl">𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃</span>
+						</span>
+					</a>
+					<p class="da-footer__tagline" id="footer-tagline"></p>
+					<div class="da-footer__lang">
+						<nav class="da-lang-switch da-lang-switch--footer" id="footer-lang" aria-label="Language"></nav>
+					</div>
+				</div>
+
+				<div class="da-footer__col">
+					<h2 class="da-footer__heading" id="footer-nav-heading"></h2>
+					<ul class="da-footer-links" id="footer-nav"></ul>
+				</div>
+
+				<div class="da-footer__col">
+					<h2 class="da-footer__heading" id="footer-contact-heading"></h2>
+					<ul class="da-footer-links">
+						<li><a href="#contact" data-route="contact" id="footer-contact-link"></a></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="da-footer__bottom">
+				<p class="da-copyright" id="footer-copy"></p>
+				<div class="da-footer__legal">
+					<a href="#mentions-legales" data-route="mentions-legales" id="footer-legal"></a>
+					<span aria-hidden="true">·</span>
+					<a href="#politique-de-confidentialite" data-route="politique-de-confidentialite" id="footer-privacy"></a>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+	(function () {
+		const I18N = {
+			fr: {
+				dir: 'ltr', htmlLang: 'fr',
+				note: 'Vitrine publique en ligne — version WordPress complète (articles, boutique Chariow, commentaires & SMTP) prête à déployer sur votre hébergeur.',
+				nav: { home: 'Accueil', articles: 'Articles', boutique: 'Boutique', 'a-propos': 'À propos', contact: 'Contact' },
+				search: 'Rechercher',
+				searchPlaceholder: 'Rechercher un article…',
+				heroTitle: 'DEFTORDOU ADLaM',
+				heroSub: "Une plateforme éditoriale multilingue dédiée au savoir, à l'écriture ADLaM et aux publications numériques.",
+				ctaArticles: 'Découvrir les articles',
+				ctaShop: 'Voir les livres numériques',
+				latestTitle: 'Derniers articles',
+				allArticles: 'Tous les articles',
+				noArticles: "Aucun article n'est encore publié. Les prochaines publications apparaîtront ici dès la mise en ligne du serveur WordPress.",
+				booksTitle: 'Nouveaux livres numériques',
+				chariowBadge: 'Paiement sécurisé via Chariow',
+				allBooks: 'Toute la boutique',
+				noBooks: "Aucun livre numérique n'est encore ajouté à la boutique. Les livres et liens de paiement Chariow seront publiés prochainement.",
+				projectTitle: 'À propos du projet',
+				projectBody: 'DEFTORDOU ADLaM est un espace de publication moderne réunissant articles gratuits, transmission du savoir et livres numériques accessibles en français, en anglais et en écriture ADLaM.',
+				learnMore: 'En savoir plus',
+				contactBandTitle: 'Restons en contact',
+				contactBandBody: "Une question éditoriale, une proposition de collaboration ou un besoin d'information ? Écrivez-nous directement.",
+				freeBadge: 'Accès libre',
+				articlesIntro: 'Explorez nos publications gratuites classées par thématique et accessibles dans les trois langues.',
+				allCats: 'Toutes les catégories',
+				cats: ['Langue & ADLaM', 'Culture & Savoir', 'Technologie', 'Actualités'],
+				searchEmpty: 'Aucun résultat ne correspond à votre recherche.',
+				shopIntro: 'Découvrez nos livres numériques et guides PDF. Les paiements sont traités de façon sécurisée sur Chariow.',
+				aboutBody: "DEFTORDOU ADLaM est une plateforme éditoriale multilingue dédiée à la publication d’articles gratuits, au partage des connaissances et à la présentation de livres numériques en français, en anglais et en écriture ADLaM.",
+				contactIntro: 'Envoyez-nous un message via le formulaire ci-dessous.',
+				cName: 'Nom complet', cEmail: 'Adresse e-mail', cSubject: 'Sujet', cMsg: 'Message', cSubmit: 'Envoyer le message',
+				cAsideNote: "L'adresse Gmail officielle et l'envoi SMTP sécurisé s'activeront dès la mise en ligne sur votre hébergement WordPress.",
+				cInfoMsg: "Formulaire en mode vitrine : l'envoi SMTP Gmail sécurisé sera actif une fois la version WordPress hébergée.",
+				legalTitle: 'Mentions légales',
+				legalBody: "Mentions légales à compléter avec l'identité de l'éditeur, l'hébergeur et les coordonnées officielles de DEFTORDOU ADLaM.",
+				privacyTitle: 'Politique de confidentialité',
+				privacyBody: "Cette politique explique comment DEFTORDOU ADLaM traite les données transmises via le formulaire de contact et les commentaires. Aucune donnée bancaire n'est collectée sur ce site : les achats de livres numériques s'effectuent exclusivement sur Chariow.",
+				fTagline: 'Plateforme éditoriale multilingue dédiée à la diffusion du savoir en français, anglais et écriture ADLaM.',
+				fNav: 'Navigation', fContact: 'Contact', fLegal: 'Mentions légales', fPrivacy: 'Politique de confidentialité',
+				fRights: 'Tous droits réservés.',
+			},
+			en: {
+				dir: 'ltr', htmlLang: 'en',
+				note: 'Public online showcase — full WordPress platform (articles, Chariow shop, comments & SMTP) ready to deploy to your WordPress host.',
+				nav: { home: 'Home', articles: 'Articles', boutique: 'Shop', 'a-propos': 'About', contact: 'Contact' },
+				search: 'Search',
+				searchPlaceholder: 'Search an article…',
+				heroTitle: 'DEFTORDOU ADLaM',
+				heroSub: 'A multilingual editorial platform dedicated to knowledge, the ADLaM script, and digital publications.',
+				ctaArticles: 'Explore articles',
+				ctaShop: 'Browse digital books',
+				latestTitle: 'Latest articles',
+				allArticles: 'All articles',
+				noArticles: 'No articles have been published yet. Upcoming publications will appear here once the WordPress backend is connected.',
+				booksTitle: 'New digital books',
+				chariowBadge: 'Secure checkout via Chariow',
+				allBooks: 'Visit the shop',
+				noBooks: 'No digital books have been added to the shop yet. Digital books and Chariow checkout links will be published soon.',
+				projectTitle: 'About the project',
+				projectBody: 'DEFTORDOU ADLaM is a modern publishing space bringing together free articles, knowledge sharing, and digital books accessible in French, English, and ADLaM script.',
+				learnMore: 'Learn more',
+				contactBandTitle: 'Get in touch',
+				contactBandBody: 'Have an editorial question, collaboration proposal, or information request? Reach out directly.',
+				freeBadge: 'Free access',
+				articlesIntro: 'Explore our free publications organized by topic and available across three languages.',
+				allCats: 'All categories',
+				cats: ['Language & ADLaM', 'Culture & Knowledge', 'Technology', 'News'],
+				searchEmpty: 'No results match your search.',
+				shopIntro: 'Discover our digital books and PDF guides. Payments are securely processed on Chariow.',
+				aboutBody: 'DEFTORDOU ADLaM is a multilingual editorial platform dedicated to publishing free articles, sharing knowledge, and presenting digital books in French, English, and ADLaM script.',
+				contactIntro: 'Send us a message using the form below.',
+				cName: 'Full name', cEmail: 'Email address', cSubject: 'Subject', cMsg: 'Message', cSubmit: 'Send message',
+				cAsideNote: 'The official Gmail address and secure SMTP delivery will activate once deployed on your WordPress host.',
+				cInfoMsg: 'Static showcase mode: secure Gmail SMTP delivery activates once the WordPress site is hosted.',
+				legalTitle: 'Legal notice',
+				legalBody: 'Legal details to be completed with the publisher identity, hosting provider, and official contact details for DEFTORDOU ADLaM.',
+				privacyTitle: 'Privacy policy',
+				privacyBody: 'This policy explains how DEFTORDOU ADLaM processes data submitted via the contact form and comments. No payment card details are collected on this website: digital book purchases are processed exclusively on Chariow.',
+				fTagline: 'Multilingual editorial platform dedicated to sharing knowledge in French, English, and ADLaM script.',
+				fNav: 'Navigation', fContact: 'Contact', fLegal: 'Legal notice', fPrivacy: 'Privacy policy',
+				fRights: 'All rights reserved.',
+			},
+			adlam: {
+				dir: 'rtl', htmlLang: 'ff-Adlm',
+				note: '𞤁𞤢𞤯𞤯𞤭𞤼𞤮𞤪𞤣𞤫 𞤲𞤶𞤢𞤲𞤣𞤫 𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃 — 𞤊𞤢𞤪𞤢𞤲𞤧𞤭 · 𞤉𞤲𞤺𞤭𞤤𞤭𞤧 · 𞤀𞤁𞤂𞤢𞤃 (RTL)',
+				nav: { home: '𞤔𞤢𞤩𞤩𞤮𞤪𞤣𞤫', articles: '𞤄𞤭𞤲𞤣𞤢𞤲𞤯𞤫', boutique: '𞤅𞤮𞤮𞤣𞤮𞤪𞤣𞤫', 'a-propos': '𞤄𞤢𞤲𞤺𞤫 𞤢𞤲', contact: '𞤔𞤮𞤳𞤳𞤮𞤲𞤣𞤭𞤪𞤢𞤤' },
+				search: '𞤁𞤢𞤩𞤩𞤭𞤼𞤵',
+				searchPlaceholder: '𞤁𞤢𞤩𞤩𞤭𞤼𞤵 𞤱𞤭𞤲𞤣𞤢𞤲𞤣𞤫…',
+				heroTitle: '𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃',
+				heroSub: '𞤁𞤢𞤯𞤯𞤭𞤼𞤮𞤪𞤣𞤫 𞤲𞤶𞤢𞤲𞤣𞤫 𞤤𞤭𞤥𞤼𞤵𞤲𞤣𞤫 𞤯𞤫𞤥𞤯𞤫 𞤼𞤢𞤼𞤭 𞤲𞤺𞤢𞤥 𞤢𞤲𞤣𞤢𞤤⹁ 𞤦𞤭𞤲𞤣𞤮𞤤 𞤀𞤁𞤂𞤢𞤃 𞤫 𞤣𞤫𞤬𞤼𞤫 𞤤𞤭𞤥𞤮.',
+				ctaArticles: '𞤀𞤲𞤣𞤭𞤼𞤵 𞤦𞤭𞤲𞤣𞤢𞤲𞤯𞤫',
+				ctaShop: '𞤒𞤭𞤴 𞤣𞤫𞤬𞤼𞤫 𞤤𞤭𞤥𞤮',
+				latestTitle: '𞤄𞤭𞤲𞤣𞤢𞤲𞤯𞤫 𞤳𞤫𞤧𞤫',
+				allArticles: '𞤄𞤭𞤲𞤣𞤢𞤲𞤯𞤫 𞤯𞤫𞤲 𞤬𞤮𞤬',
+				noArticles: '𞤀𞤤𞤢𞤢 𞤱𞤭𞤲𞤣𞤢𞤲𞤣𞤫 𞤴𞤢𞤤𞤼𞤭𞤲𞤢𞤢 𞤼𞤢𞤱𞤮. 𞤄𞤭𞤲𞤣𞤢𞤲𞤯𞤫 𞤢𞤪𞤢𞤴𞤯𞤫 𞤯𞤫𞤲 𞤥𞤢 𞤴𞤢𞤤𞤼𞤵 𞤯𞤮𞤮.',
+				booksTitle: '𞤁𞤫𞤬𞤼𞤫 𞤤𞤭𞤥𞤮 𞤳𞤫𞤧𞤫',
+				chariowBadge: '𞤒𞤮𞤩𞤵𞤺𞤮𞤤 𞤤𞤢𞤢𞤩𞤵𞤲𞤺𞤮𞤤 𞤫 𞤕𞤢𞤪𞤭𞤮𞤱',
+				allBooks: '𞤅𞤮𞤮𞤣𞤮𞤪𞤣𞤫 𞤲𞤣𞤫𞤲 𞤬𞤮𞤬',
+				noBooks: '𞤀𞤤𞤢𞤢 𞤣𞤫𞤬𞤼𞤫 𞤲𞤢𞤢𞤼𞤭𞤲𞤢𞤢𞤯𞤫 𞤫 𞤧𞤮𞤮𞤣𞤮𞤪𞤣𞤫 𞤲𞤣𞤫𞤲 𞤼𞤢𞤱𞤮.',
+				projectTitle: '𞤄𞤢𞤲𞤺𞤫 𞤫𞤩𞤩𞤮𞤮𞤪𞤫 𞤲𞤣𞤫𞤲',
+				projectBody: '𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃 𞤳𞤮 𞤣𞤢𞤯𞤯𞤭𞤼𞤮𞤪𞤣𞤫 𞤴𞤢𞤤𞤼𞤭𞤲𞤮𞤪𞤣𞤫 𞤦𞤭𞤲𞤣𞤢𞤲𞤯𞤫 𞤯𞤫 𞤲𞤶𞤮𞤩𞤮𞤼𞤢𞤢𞤳𞤫⹁ 𞤤𞤮𞤤𞤤𞤭𞤲𞤺𞤮𞤤 𞤢𞤲𞤣𞤢𞤤 𞤫 𞤣𞤫𞤬𞤼𞤫 𞤤𞤭𞤥𞤮 𞤫 𞤊𞤢𞤪𞤢𞤲𞤧𞤭⹁ 𞤉𞤲𞤺𞤭𞤤𞤭𞤧 𞤫 𞤀𞤁𞤂𞤢𞤃.',
+				learnMore: '𞤀𞤲𞤣𞤭𞤼𞤵 𞤦𞤢𞤲𞤺𞤫 𞤥𞤢𞤶𞤶𞤵𞤥',
+				contactBandTitle: '𞤔𞤮𞤳𞤳𞤮𞤲𞤣𞤭𞤪 𞤫 𞤢𞤥𞤫𞤲',
+				contactBandBody: '𞤀 𞤶𞤮𞤺𞤭𞤭 𞤲𞤢𞤢𞤥𞤲𞤣𞤢𞤤⹁ 𞤳𞤢𞤤𞤢 𞤺𞤮𞤤𞤤𞤭𞤣𞤢𞤤⹁ 𞤥𞤢𞤢 𞤳𞤵𞤥𞤨𞤭𞤼𞤢𞤤? 𞤏𞤭𞤲𞤣𞤢𞤲 𞤢𞤥𞤫𞤲 𞤶𞤮𞤮𞤲𞤭.',
+				freeBadge: '𞤐𞤢𞤢𞤼𞤵𞤺𞤮𞤤 𞤥𞤫𞤪𞤫',
+				articlesIntro: '𞤀𞤲𞤣𞤭𞤼𞤵 𞤦𞤭𞤲𞤣𞤢𞤲𞤯𞤫 𞤢𞤥𞤫𞤲 𞤯𞤫 𞤲𞤶𞤮𞤩𞤮𞤼𞤢𞤢𞤳𞤫 𞤯𞤫 𞤲𞤶𞤢𞤲𞤺𞤫𞤼𞤫 𞤫 𞤯𞤫𞤥𞤯𞤫 𞤼𞤢𞤼𞤭.',
+				allCats: '𞤐𞤶𞤭𞤩𞤯𞤫 𞤯𞤫𞤲 𞤬𞤮𞤬',
+				cats: ['𞤍𞤫𞤥𞤺𞤢𞤤 𞤫 𞤀𞤁𞤂𞤢𞤃', '𞤊𞤭𞤲𞤢-𞤼𞤢𞤱𞤢 𞤫 𞤀𞤲𞤣𞤢𞤤', '𞤑𞤢𞤪𞤢𞤤𞤤𞤫 𞤳𞤫𞤧𞤫', '𞤑𞤢𞤦𞤢𞤪𞤵𞤵𞤶𞤭'],
+				searchEmpty: '𞤀𞤤𞤢𞤢 𞤳𞤮 𞤴𞤭𞤴𞤼𞤢𞤢 𞤫 𞤣𞤢𞤩𞤩𞤭𞤼𞤢𞤤 𞤥𞤢𞤢.',
+				shopIntro: '𞤀𞤲𞤣𞤭𞤼𞤵 𞤣𞤫𞤬𞤼𞤫 𞤤𞤭𞤥𞤮 𞤫 𞤆𞤁𞤊 𞤢𞤥𞤫𞤲. 𞤒𞤮𞤩𞤵𞤺𞤮𞤤 𞤲𞤺𞤮𞤤 𞤳𞤮 𞤫 𞤕𞤢𞤪𞤭𞤮𞤱 𞤱𞤢𞤯𞤢𞤼𞤫.',
+				aboutBody: '𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃 𞤳𞤮 𞤣𞤢𞤯𞤯𞤭𞤼𞤮𞤪𞤣𞤫 𞤲𞤶𞤢𞤲𞤣𞤫 𞤯𞤫𞤥𞤯𞤫 𞤼𞤢𞤼𞤭 𞤲𞤺𞤢𞤥 𞤴𞤢𞤤𞤼𞤭𞤲𞤺𞤮𞤤 𞤦𞤭𞤲𞤣𞤢𞤲𞤯𞤫 𞤯𞤫 𞤲𞤶𞤮𞤩𞤮𞤼𞤢𞤢𞤳𞤫⹁ 𞤤𞤮𞤤𞤤𞤭𞤲𞤺𞤮𞤤 𞤢𞤲𞤣𞤢𞤤 𞤫 𞤣𞤫𞤬𞤼𞤫 𞤤𞤭𞤥𞤮.',
+				contactIntro: '𞤐𞤫𞤤𞤣𞤢𞤲 𞤢𞤥𞤫𞤲 𞤩𞤢𞤼𞤢𞤢𞤳𞤫 𞤲𞤮𞤲. 𞤃𞤢 𞤢𞤥𞤫𞤲 𞤶𞤢𞤢𞤦𞤢 𞤥𞤢.',
+				cName: '𞤋𞤲𞤣𞤫 𞤲𞤣𞤫𞤲', cEmail: '𞤙𞤭𞤥𞤦𞤮 𞤤𞤮𞤱𞤢𞤤', cSubject: '𞤚𞤭𞤭𞤼𞤮𞤤', cMsg: '𞤄𞤢𞤼𞤢𞤢𞤳𞤫', cSubmit: '𞤐𞤫𞤤𞤣𞤵 𞤩𞤢𞤼𞤢𞤢𞤳𞤫',
+				cAsideNote: '𞤙𞤭𞤥𞤦𞤮 𞤤𞤮𞤱𞤢𞤤 𞤧𞤵𞤱𞤢 𞤸𞤢𞤱𞤼𞤫𞤣𞤫.',
+				cInfoMsg: '𞤅𞤃𞤚𞤆 𞤧𞤵𞤱𞤢 𞤸𞤢𞤱𞤼𞤫𞤣𞤫 𞤫 𞤣𞤢𞤯𞤯𞤭𞤼𞤮𞤪𞤣𞤫 WordPress.',
+				legalTitle: '𞤑𞤵𞤵𞤤𞤫 𞤧𞤢𞤪𞤭𞤴𞤢',
+				legalBody: '𞤙𞤭𞤦𞤦𞤮 𞤲𞤺𞤮𞤤 𞤥𞤢 𞤼𞤭𞤥𞤥𞤭𞤲𞤫 𞤫 𞤩𞤮𞤪𞤣𞤮 𞤲𞤶𞤵𞤤𞤢𞤢𞤪𞤭 WordPress.',
+				privacyTitle: '𞤑𞤵𞤵𞤤𞤫 𞤧𞤵𞤼𞤪𞤮',
+				privacyBody: '𞤙𞤭𞤦𞤦𞤮 𞤲𞤺𞤮𞤤 𞤲𞤮 𞤬𞤢𞤥𞤲𞤭𞤲𞤢 𞤲𞤮 𞤳𞤵𞤵𞤤𞤫 𞤧𞤵𞤼𞤪𞤮 𞤸𞤭𞤧𞤭𞤪𞤼𞤫 𞤫 𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃. 𞤒𞤮𞤩𞤵𞤺𞤮𞤤 𞤲𞤺𞤮𞤤 𞤳𞤮 𞤫 𞤕𞤢𞤪𞤭𞤮𞤱 𞤼𞤢𞤲.',
+				fTagline: '𞤁𞤢𞤯𞤯𞤭𞤼𞤮𞤪𞤣𞤫 𞤲𞤶𞤢𞤲𞤣𞤫 𞤯𞤫𞤥𞤯𞤫 𞤼𞤢𞤼𞤭 𞤲𞤺𞤢𞤥 𞤤𞤮𞤤𞤤𞤭𞤲𞤺𞤮𞤤 𞤢𞤲𞤣𞤢𞤤.',
+				fNav: '𞤖𞤮𞤤𞤤𞤭𞤪𞤣𞤫', fContact: '𞤔𞤮𞤳𞤳𞤮𞤲𞤣𞤭𞤪𞤢𞤤', fLegal: '𞤑𞤵𞤵𞤤𞤫 𞤧𞤢𞤪𞤭𞤴𞤢', fPrivacy: '𞤑𞤵𞤵𞤤𞤫 𞤧𞤵𞤼𞤪𞤮',
+				fRights: '𞤖𞤢𞤳𞤳𞤫𞤶𞤭 𞤯𞤭𞤲 𞤬𞤮𞤬 𞤲𞤮 𞤣𞤢𞤲𞤣𞤢𞤢.',
+			},
+		};
+
+		const ROUTES = ['home', 'articles', 'boutique', 'a-propos', 'contact', 'mentions-legales', 'politique-de-confidentialite'];
+		const NAV_KEYS = ['home', 'articles', 'boutique', 'a-propos', 'contact'];
+
+		let lang = localStorage.getItem('da_lang') || 'fr';
+		if (!I18N[lang]) lang = 'fr';
+		let route = (location.hash || '#home').replace(/^#/, '');
+		if (!ROUTES.includes(route)) route = 'home';
+		let activeCat = -1;
+		let searchQuery = '';
+		let contactNotice = false;
+
+		function esc(str) {
+			return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+		}
+
+		function setLang(code) {
+			if (!I18N[code]) return;
+			lang = code;
+			localStorage.setItem('da_lang', code);
+			render();
+		}
+
+		function go(r) {
+			route = ROUTES.includes(r) ? r : 'home';
+			contactNotice = false;
+			searchQuery = '';
+			if (location.hash !== '#' + route) history.replaceState(null, '', '#' + route);
+			closeDrawer();
+			render();
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+
+		function renderLangSwitch(el) {
+			const items = [
+				{ code: 'en', label: 'EN', hreflang: 'en', dir: 'ltr' },
+				{ code: 'fr', label: 'FR', hreflang: 'fr', dir: 'ltr' },
+				{ code: 'adlam', label: 'ADLaM', hreflang: 'ff-Adlm', dir: 'rtl' },
+			];
+			el.innerHTML = items.map((it, i) =>
+				(i > 0 ? '<span class="da-lang-sep" aria-hidden="true">|</span>' : '') +
+				`<button type="button" data-lang="${it.code}" lang="${it.hreflang}" dir="${it.dir}" class="da-lang-link da-lang-btn ${lang === it.code ? 'is-current' : ''}" aria-current="${lang === it.code ? 'true' : 'false'}">${it.label}</button>`
+			).join('');
+			el.querySelectorAll('button[data-lang]').forEach(btn => {
+				btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
+			});
+		}
+
+		function bindRouteLinks(root) {
+			root.querySelectorAll('[data-route]').forEach(el => {
+				el.addEventListener('click', e => {
+					e.preventDefault();
+					go(el.getAttribute('data-route'));
+				});
+			});
+		}
+
+		function render() {
+			const t = I18N[lang];
+			document.documentElement.lang = t.htmlLang;
+			document.documentElement.dir = t.dir;
+			document.body.className = 'da-lang-' + lang + (t.dir === 'rtl' ? ' da-rtl rtl' : ' da-ltr');
+
+			document.getElementById('public-note').textContent = t.note;
+			document.getElementById('skip-link').textContent = t.nav.articles;
+			document.getElementById('header-search-label').textContent = t.search;
+			document.getElementById('da-header-search').placeholder = t.searchPlaceholder;
+			document.getElementById('header-search-btn').textContent = t.search;
+			document.getElementById('da-search-toggle').setAttribute('aria-label', t.search);
+
+			const navHtml = NAV_KEYS.map(k =>
+				`<li><a href="#${k}" data-route="${k}" class="da-nav-link ${route === k ? 'is-active' : ''}">${esc(t.nav[k])}</a></li>`
+			).join('');
+			document.getElementById('desktop-nav').innerHTML = navHtml;
+			document.getElementById('mobile-nav').innerHTML = navHtml;
+			document.getElementById('footer-nav').innerHTML = NAV_KEYS.map(k =>
+				`<li><a href="#${k}" data-route="${k}">${esc(t.nav[k])}</a></li>`
+			).join('');
+
+			renderLangSwitch(document.getElementById('header-lang'));
+			renderLangSwitch(document.getElementById('mobile-lang'));
+			renderLangSwitch(document.getElementById('footer-lang'));
+
+			document.getElementById('footer-tagline').textContent = t.fTagline;
+			document.getElementById('footer-nav-heading').textContent = t.fNav;
+			document.getElementById('footer-contact-heading').textContent = t.fContact;
+			document.getElementById('footer-contact-link').textContent = t.cSubmit;
+			document.getElementById('footer-copy').innerHTML = `&copy; ${new Date().getFullYear()} DEFTORDOU ADLaM. ${esc(t.fRights)}`;
+			document.getElementById('footer-legal').textContent = t.fLegal;
+			document.getElementById('footer-privacy').textContent = t.fPrivacy;
+
+			const main = document.getElementById('main-content');
+			if (route === 'home') {
+				main.innerHTML = `
+					<section class="da-hero">
+						<div class="da-container da-hero__grid">
+							<div class="da-hero__content">
+								<p class="da-hero__script" lang="ff-Adlm" dir="rtl">𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃</p>
+								<h1 class="da-hero__title">${esc(t.heroTitle)}</h1>
+								<p class="da-hero__subtitle">${esc(t.heroSub)}</p>
+								<div class="da-hero__actions">
+									<a href="#articles" data-route="articles" class="da-btn da-btn--white">${esc(t.ctaArticles)} <span class="da-dir-arrow" aria-hidden="true">→</span></a>
+									<a href="#boutique" data-route="boutique" class="da-btn da-btn--ghost-white">${esc(t.ctaShop)}</a>
+								</div>
+							</div>
+							<div class="da-hero__visual" aria-hidden="true">
+								<img src="./assets/img/hero-editorial.svg" alt="" width="560" height="440" />
+							</div>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container">
+							<div class="da-section__head">
+								<h2 class="da-section__title">${esc(t.latestTitle)}</h2>
+								<a href="#articles" data-route="articles" class="da-text-link">${esc(t.allArticles)} <span class="da-dir-arrow" aria-hidden="true">→</span></a>
+							</div>
+							<div class="da-empty-state"><p>${esc(t.noArticles)}</p></div>
+						</div>
+					</section>
+					<section class="da-section da-section--tinted">
+						<div class="da-container">
+							<div class="da-section__head">
+								<div>
+									<h2 class="da-section__title">${esc(t.booksTitle)}</h2>
+									<p class="da-section__sub">${esc(t.chariowBadge)}</p>
+								</div>
+								<a href="#boutique" data-route="boutique" class="da-text-link">${esc(t.allBooks)} <span class="da-dir-arrow" aria-hidden="true">→</span></a>
+							</div>
+							<div class="da-empty-state"><p>${esc(t.noBooks)}</p></div>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container da-split">
+							<div class="da-split__media">
+								<img src="./assets/img/about-editorial.svg" alt="FR · EN · ADLaM" width="520" height="380" />
+							</div>
+							<div class="da-split__content">
+								<h2 class="da-section__title">${esc(t.projectTitle)}</h2>
+								<p class="da-lead">${esc(t.projectBody)}</p>
+								<div class="da-script-pillars">
+									<div class="da-pillar"><strong>FR</strong><span>LTR</span></div>
+									<div class="da-pillar"><strong>EN</strong><span>LTR</span></div>
+									<div class="da-pillar"><strong lang="ff-Adlm" dir="rtl">𞤀𞤁𞤂𞤢𞤃</strong><span>RTL</span></div>
+								</div>
+								<a href="#a-propos" data-route="a-propos" class="da-btn da-btn--outline">${esc(t.learnMore)} <span class="da-dir-arrow" aria-hidden="true">→</span></a>
+							</div>
+						</div>
+					</section>
+					<section class="da-cta-band">
+						<div class="da-container da-cta-band__inner">
+							<div>
+								<h2>${esc(t.contactBandTitle)}</h2>
+								<p>${esc(t.contactBandBody)}</p>
+							</div>
+							<a href="#contact" data-route="contact" class="da-btn da-btn--white">${esc(t.nav.contact)} <span class="da-dir-arrow" aria-hidden="true">→</span></a>
+						</div>
+					</section>`;
+			} else if (route === 'articles') {
+				main.innerHTML = `
+					<section class="da-page-hero">
+						<div class="da-container">
+							<span class="da-eyebrow">${esc(t.freeBadge)}</span>
+							<h1 class="da-page-hero__title">${esc(t.nav.articles)}</h1>
+							<p class="da-page-hero__sub">${esc(t.articlesIntro)}</p>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container">
+							<div class="da-toolbar">
+								<form class="da-filter-search" id="articles-search-form">
+									<input type="search" id="articles-q" value="${esc(searchQuery)}" placeholder="${esc(t.searchPlaceholder)}" />
+									<button type="submit" class="da-btn da-btn--primary">${esc(t.search)}</button>
+								</form>
+								<div class="da-filter-chips">
+									<button type="button" class="da-chip ${activeCat === -1 ? 'is-active' : ''}" data-cat="-1" style="background:${activeCat === -1 ? 'var(--da-navy)' : 'transparent'};cursor:pointer;">${esc(t.allCats)}</button>
+									${t.cats.map((c, i) => `<button type="button" class="da-chip ${activeCat === i ? 'is-active' : ''}" data-cat="${i}" style="cursor:pointer;">${esc(c)}</button>`).join('')}
+								</div>
+							</div>
+							<div class="da-empty-state"><p>${esc(searchQuery ? t.searchEmpty : t.noArticles)}</p></div>
+						</div>
+					</section>`;
+				main.querySelector('#articles-search-form').addEventListener('submit', e => {
+					e.preventDefault();
+					searchQuery = main.querySelector('#articles-q').value.trim();
+					render();
+				});
+				main.querySelectorAll('button[data-cat]').forEach(btn => {
+					btn.addEventListener('click', () => {
+						activeCat = Number(btn.getAttribute('data-cat'));
+						render();
+					});
+				});
+			} else if (route === 'boutique') {
+				main.innerHTML = `
+					<section class="da-page-hero">
+						<div class="da-container">
+							<span class="da-eyebrow">${esc(t.chariowBadge)}</span>
+							<h1 class="da-page-hero__title">${esc(t.nav.boutique)}</h1>
+							<p class="da-page-hero__sub">${esc(t.shopIntro)}</p>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container">
+							<div class="da-empty-state"><p>${esc(t.noBooks)}</p></div>
+						</div>
+					</section>`;
+			} else if (route === 'a-propos') {
+				main.innerHTML = `
+					<section class="da-page-hero">
+						<div class="da-container">
+							<span class="da-eyebrow">DEFTORDOU ADLaM</span>
+							<h1 class="da-page-hero__title">${esc(t.nav['a-propos'])}</h1>
+							<p class="da-page-hero__sub" lang="ff-Adlm" dir="rtl">𞤁𞤉𞤊𞤚𞤌𞤈𞤁𞤓 𞤀𞤁𞤂𞤀𞤃</p>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container da-split da-split--top">
+							<div class="da-split__content"><div class="da-prose"><p>${esc(t.aboutBody)}</p></div></div>
+							<div class="da-split__media">
+								<img src="./assets/img/about-editorial.svg" alt="FR · EN · ADLaM" width="520" height="380" />
+								<div class="da-script-pillars da-script-pillars--stacked">
+									<div class="da-pillar"><strong>FR</strong><span>Français · LTR</span></div>
+									<div class="da-pillar"><strong>EN</strong><span>English · LTR</span></div>
+									<div class="da-pillar"><strong lang="ff-Adlm" dir="rtl">𞤀𞤁𞤂𞤢𞤃</strong><span>Pulaar · RTL</span></div>
+								</div>
+							</div>
+						</div>
+					</section>`;
+			} else if (route === 'contact') {
+				main.innerHTML = `
+					<section class="da-page-hero">
+						<div class="da-container">
+							<span class="da-eyebrow">DEFTORDOU ADLaM</span>
+							<h1 class="da-page-hero__title">${esc(t.nav.contact)}</h1>
+							<p class="da-page-hero__sub">${esc(t.contactIntro)}</p>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container da-contact-grid">
+							<div class="da-contact-card">
+								${contactNotice ? `<div class="da-alert da-alert--info">${esc(t.cInfoMsg)}</div>` : ''}
+								<form id="contact-form">
+									<div class="da-form-row"><label>${esc(t.cName)} *</label><input type="text" required /></div>
+									<div class="da-form-row"><label>${esc(t.cEmail)} *</label><input type="email" required /></div>
+									<div class="da-form-row"><label>${esc(t.cSubject)} *</label><input type="text" required /></div>
+									<div class="da-form-row"><label>${esc(t.cMsg)} *</label><textarea rows="6" required></textarea></div>
+									<button type="submit" class="da-btn da-btn--primary da-btn--large">${esc(t.cSubmit)}</button>
+								</form>
+							</div>
+							<aside class="da-contact-aside">
+								<div class="da-aside-box">
+									<h2>${esc(t.fContact)}</h2>
+									<p class="da-muted">${esc(t.cAsideNote)}</p>
+								</div>
+							</aside>
+						</div>
+					</section>`;
+				main.querySelector('#contact-form').addEventListener('submit', e => {
+					e.preventDefault();
+					contactNotice = true;
+					render();
+				});
+			} else {
+				const isLegal = route === 'mentions-legales';
+				main.innerHTML = `
+					<section class="da-page-hero">
+						<div class="da-container da-narrow">
+							<h1 class="da-page-hero__title">${esc(isLegal ? t.legalTitle : t.privacyTitle)}</h1>
+						</div>
+					</section>
+					<section class="da-section">
+						<div class="da-container da-narrow">
+							<div class="da-prose"><p>${esc(isLegal ? t.legalBody : t.privacyBody)}</p></div>
+						</div>
+					</section>`;
+			}
+
+			bindRouteLinks(document);
+		}
+
+		const header = document.getElementById('site-header');
+		const searchToggle = document.getElementById('da-search-toggle');
+		const searchDrawer = document.getElementById('da-search-drawer');
+		const menuToggle = document.getElementById('da-menu-toggle');
+		const menuClose = document.getElementById('da-menu-close');
+		const mobileDrawer = document.getElementById('da-mobile-drawer');
+		const mobileBackdrop = document.getElementById('da-mobile-backdrop');
+
+		const closeDrawer = () => {
+			mobileDrawer.classList.remove('is-open');
+			mobileDrawer.setAttribute('aria-hidden', 'true');
+			mobileBackdrop.setAttribute('hidden', '');
+			menuToggle.setAttribute('aria-expanded', 'false');
+			document.body.style.overflow = '';
+		};
+		const openDrawer = () => {
+			mobileDrawer.classList.add('is-open');
+			mobileDrawer.setAttribute('aria-hidden', 'false');
+			mobileBackdrop.removeAttribute('hidden');
+			menuToggle.setAttribute('aria-expanded', 'true');
+			document.body.style.overflow = 'hidden';
+		};
+
+		window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 12), { passive: true });
+		searchToggle.addEventListener('click', () => {
+			const open = searchDrawer.hasAttribute('hidden');
+			if (open) { searchDrawer.removeAttribute('hidden'); document.getElementById('da-header-search').focus(); }
+			else { searchDrawer.setAttribute('hidden', ''); }
+			searchToggle.setAttribute('aria-expanded', String(open));
+		});
+		document.getElementById('header-search-form').addEventListener('submit', e => {
+			e.preventDefault();
+			searchQuery = document.getElementById('da-header-search').value.trim();
+			searchDrawer.setAttribute('hidden', '');
+			searchToggle.setAttribute('aria-expanded', 'false');
+			route = 'articles';
+			render();
+		});
+		menuToggle.addEventListener('click', openDrawer);
+		menuClose.addEventListener('click', closeDrawer);
+		mobileBackdrop.addEventListener('click', closeDrawer);
+		window.addEventListener('hashchange', () => {
+			const h = (location.hash || '#home').replace(/^#/, '');
+			if (ROUTES.includes(h) && h !== route) { route = h; render(); }
+		});
+
+		render();
+	})();
+	</script>
+</body>
+</html>
