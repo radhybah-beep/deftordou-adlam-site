@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none" role="img" aria-hidden="true">
+  <!-- Subtle architectural concentric knowledge arcs -->
+  <circle cx="310" cy="220" r="190" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
+  <circle cx="310" cy="220" r="148" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="310" cy="220" r="106" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <!-- Refined stacked folio planes symbolizing digital & editorial books -->
+  <g transform="translate(150 96)">
+    <!-- Back cover shadow plane -->
+    <rect x="26" y="18" width="268" height="214" rx="14" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+    <!-- Main open book outer frame -->
+    <path d="M16 32C68 10 120 18 160 48C200 18 252 10 304 32V212C252 190 200 198 160 228C120 198 68 190 16 212V32Z" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Second inner page spread -->
+    <path d="M30 44C75 26 122 33 160 60C198 33 245 26 290 44" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Central spine -->
+    <path d="M160 22V228" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.6"/>
+    <!-- Editorial lines (left page: LTR rhythm) -->
+    <line x1="46" y1="78" x2="132" y2="90" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <line x1="46" y1="100" x2="138" y2="112" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="46" y1="120" x2="124" y2="130" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="46" y1="140" x2="136" y2="152" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="46" y1="160" x2="108" y2="168" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Editorial lines (right page: RTL rhythm) -->
+    <line x1="274" y1="78" x2="188" y2="90" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <line x1="274" y1="100" x2="182" y2="112" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="274" y1="120" x2="196" y2="130" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="274" y1="140" x2="184" y2="152" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="274" y1="160" x2="212" y2="168" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Calligraphic diamond nib crowning the open book -->
+    <path d="M160 -20L178 4L160 22L142 4L160 -20Z" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="160" cy="4" r="3.2" fill="#102B50"/>
+    <!-- Flowing calligraphic ribbon underneath -->
+    <path d="M62 246C124 272 196 272 258 246" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M98 264C138 278 182 278 222 264" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Minimal geometric star nodes representing languages FR / EN / ADLaM -->
+  <circle cx="110" cy="148" r="4" fill="#FFFFFF" fill-opacity="0.75"/>
+  <circle cx="492" cy="126" r="4" fill="#FFFFFF" fill-opacity="0.75"/>
+  <circle cx="472" cy="316" r="3.5" fill="#FFFFFF" fill-opacity="0.5"/>
+  <line x1="114" y1="148" x2="166" y2="148" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="454" y1="126" x2="488" y2="126" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 4"/>
+</svg>

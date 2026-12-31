@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" fill="none" role="img" aria-hidden="true">
+  <rect width="520" height="380" rx="20" fill="#102B50"/>
+  <circle cx="260" cy="190" r="150" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="260" cy="190" r="108" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Three layered script panels (FR, EN, ADLaM) -->
+  <rect x="86" y="76" width="210" height="148" rx="12" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.4"/>
+  <rect x="155" y="114" width="210" height="148" rx="12" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="1.4"/>
+  <rect x="224" y="152" width="210" height="148" rx="12" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.8"/>
+
+  <!-- Minimal typography lines inside foreground card (RTL visual accent) -->
+  <line x1="256" y1="194" x2="402" y2="194" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="286" y1="218" x2="402" y2="218" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="264" y1="238" x2="402" y2="238" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="322" y1="258" x2="402" y2="258" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Subtle script labels -->
+  <text x="108" y="106" fill="#FFFFFF" fill-opacity="0.72" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="2">FR</text>
+  <text x="177" y="144" fill="#FFFFFF" fill-opacity="0.85" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="2">EN</text>
+  <text x="412" y="178" fill="#FFFFFF" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">ADLaM</text>
+
+  <!-- Connecting arrow dots symbolizing translation & knowledge bridge -->
+  <circle cx="260" cy="332" r="3" fill="#FFFFFF" fill-opacity="0.85"/>
+  <line x1="160" y1="332" x2="246" y2="332" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+  <line x1="274" y1="332" x2="360" y2="332" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+</svg>
